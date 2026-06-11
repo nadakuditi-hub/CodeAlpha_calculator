@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Glassmorphism Calculator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #334155
+    );
+    transition:.4s;
+}
+
+body.dark{
+    background:linear-gradient(
+        135deg,
+        #000000,
+        #111827,
+        #1f2937
+    );
+}
+
+.toggle{
+    position:absolute;
+    top:20px;
+    right:20px;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    background:rgba(255,255,255,.15);
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+.calculator{
+    width:360px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    padding:25px;
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+#display{
+    width:100%;
+    height:75px;
+
+    border:none;
+    outline:none;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    font-size:2rem;
+    text-align:right;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    padding:18px;
+
+    border:none;
+    border-radius:12px;
+
+    font-size:1.1rem;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,.2);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+.operator{
+    background:#06b6d4;
+    color:white;
+}
+
+.equal{
+    background:#22c55e;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.special{
+    background:#6366f1;
+    color:white;
+}
+
+@media(max-width:400px){
+
+    .calculator{
+        width:95%;
+    }
+
+    button{
+        padding:15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">🌙</button>
+
+<div class="calculator">
+
+    <input
+    type="text"
+    id="display"
+    readonly>
+
+    <div class="buttons">
+
+        <button class="clear"
+        onclick="clearDisplay()">C</button>
+
+        <button class="special"
+        onclick="backspace()">⌫</button>
+
+        <button class="special"
+        onclick="append('%')">%</button>
+
+        <button class="operator"
+        onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+
+        <button class="operator"
+        onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+
+        <button class="operator"
+        onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+
+        <button class="operator"
+        onclick="append('+')">+</button>
+
+        <button class="special"
+        onclick="square()">x²</button>
+
+        <button onclick="append('0')">0</button>
+
+        <button class="special"
+        onclick="sqrt()">√</button>
+
+        <button class="equal"
+        onclick="calculate()">=</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const display =
+document.getElementById("display");
+
+function append(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function backspace(){
+    display.value =
+    display.value.slice(0,-1);
+}
+
+function square(){
+
+    try{
+
+        display.value =
+        Math.pow(eval(display.value),2);
+
+    }catch{
+
+        display.value = "Error";
+    }
+}
+
+function sqrt(){
+
+    try{
+
+        display.value =
+        Math.sqrt(eval(display.value));
+
+    }catch{
+
+        display.value = "Error";
+    }
+}
+
+function calculate(){
+
+    try{
+
+        display.value =
+        eval(display.value);
+
+    }catch{
+
+        display.value = "Error";
+    }
+}
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+}
+
+/* Keyboard Support */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(
+        (e.key >= "0" && e.key <= "9") ||
+        ["+","-","*","/",".","%"].includes(e.key)
+    ){
+        append(e.key);
+    }
+
+    if(e.key === "Enter"){
+        calculate();
+    }
+
+    if(e.key === "Backspace"){
+        backspace();
+    }
+
+    if(e.key === "Escape"){
+        clearDisplay();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
